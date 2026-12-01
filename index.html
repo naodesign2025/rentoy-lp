@@ -12,14 +12,47 @@
 
   <script>
     // ========================================
-    // ここにフォームURLを入れる
+    // ここにFormspreeのURLを入れる
     // ========================================
-    var FORM_URL = "https://example.com/register";
+    var FORMSPREE_URL = "https://formspree.io/f/YOUR_FORM_ID";
     // ========================================
 
-    function goToForm() {
-      window.location.href = FORM_URL;
+    function scrollToForm() {
+      document.getElementById("register").scrollIntoView({ behavior: "smooth" });
     }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.getElementById("register-form");
+      var thanks = document.getElementById("form-thanks");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = form.querySelector(".btn-submit");
+        btn.disabled = true;
+        btn.textContent = "送信中…";
+
+        fetch(FORMSPREE_URL, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        })
+          .then(function (res) {
+            if (res.ok) {
+              form.style.display = "none";
+              thanks.style.display = "block";
+            } else {
+              btn.disabled = false;
+              btn.textContent = "登録する";
+              alert("送信に失敗しました。もう一度お試しください。");
+            }
+          })
+          .catch(function () {
+            btn.disabled = false;
+            btn.textContent = "登録する";
+            alert("通信エラーが発生しました。もう一度お試しください。");
+          });
+      });
+    });
   </script>
 </head>
 <body>
@@ -34,7 +67,7 @@
     <div class="hero-inner">
       <p class="hero-catch">タンスのおもちゃ、<br>貸して収益化。</p>
       <p class="hero-sub">使わなくなったおもちゃが、<br>お小遣いになる。</p>
-      <button class="btn-primary" onclick="goToForm()">無料で登録する</button>
+      <button class="btn-primary" onclick="scrollToForm()">無料で登録する</button>
     </div>
   </section>
 
@@ -88,7 +121,56 @@
   <section class="section cta-section">
     <p class="cta-text">おもちゃ、眠ったままにしてませんか？</p>
     <p class="cta-sub">まずは無料で登録してみてください。</p>
-    <button class="btn-primary" onclick="goToForm()">無料で登録する</button>
+    <button class="btn-primary" onclick="scrollToForm()">無料で登録する</button>
+  </section>
+
+  <!-- 登録フォーム -->
+  <section class="section form-section" id="register">
+    <h2 class="section-title">事前登録する</h2>
+
+    <div class="form-wrap">
+      <!-- 送信完了メッセージ（初期非表示） -->
+      <div id="form-thanks" class="form-thanks" style="display:none;">
+        <p class="thanks-icon">🎉</p>
+        <p class="thanks-title">登録ありがとうございます！</p>
+        <p class="thanks-desc">サービス開始時にメールでご連絡します。<br>楽しみにお待ちください。</p>
+      </div>
+
+      <!-- フォーム本体 -->
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label for="email">メールアドレス <span class="req">必須</span></label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="name">お名前 <span class="opt">任意・ニックネーム可</span></label>
+          <input type="text" id="name" name="name" placeholder="例：なおこ" autocomplete="nickname">
+        </div>
+
+        <div class="form-group">
+          <label>どちらをご希望ですか？</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="intent" value="貸したい"> 貸したい
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="intent" value="借りたい"> 借りたい
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="intent" value="どちらも"> どちらも
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">ひとこと <span class="opt">任意</span></label>
+          <textarea id="message" name="message" placeholder="例：レゴやトミカがたくさんあります。"></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">登録する</button>
+      </form>
+    </div>
   </section>
 
   <!-- フッター -->
