@@ -1,0 +1,315 @@
+/* ===========================
+   リセット・ベース
+   =========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Noto Sans JP", sans-serif;
+  background-color: #fffdf9;
+  color: #3d3230;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===========================
+   ヘッダー
+   =========================== */
+.header {
+  background-color: #fff8f2;
+  padding: 16px 24px;
+  text-align: center;
+  border-bottom: 2px solid #fde8d8;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #e8845a;
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ===========================
+   ヒーロー
+   =========================== */
+.hero {
+  background: linear-gradient(160deg, #fff4ec 0%, #fde8d8 60%, #fce4f4 100%);
+  padding: 60px 24px 56px;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.hero-catch {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #c05030;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: #7a5a50;
+  margin-bottom: 36px;
+  line-height: 1.8;
+}
+
+/* ===========================
+   ボタン
+   =========================== */
+.btn-primary {
+  display: inline-block;
+  background: linear-gradient(135deg, #f4845a, #e8606a);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 14px 40px;
+  min-height: 52px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(232, 100, 90, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  letter-spacing: 0.05em;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 10px rgba(232, 100, 90, 0.3);
+}
+
+/* ===========================
+   セクション共通
+   =========================== */
+.section {
+  padding: 56px 24px;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 36px;
+  color: #3d3230;
+  letter-spacing: 0.04em;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: linear-gradient(90deg, #f4a080, #e8b4d0);
+  border-radius: 2px;
+  margin: 10px auto 0;
+}
+
+/* ===========================
+   3ステップ
+   =========================== */
+.steps-section {
+  background-color: #fff8f2;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.step-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px 20px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(200, 120, 90, 0.1);
+  border: 1.5px solid #fde8d8;
+  position: relative;
+}
+
+.step-number {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #f4845a, #e8606a);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-icon {
+  font-size: 2.2rem;
+  margin: 4px 0 10px;
+}
+
+.step-text {
+  font-size: 1rem;
+  color: #5a3e38;
+  line-height: 1.6;
+}
+
+.step-text strong {
+  color: #c05030;
+}
+
+.step-arrow {
+  font-size: 1.5rem;
+  color: #f4a080;
+  transform: rotate(90deg);
+  line-height: 1;
+  margin: 4px 0;
+}
+
+/* ===========================
+   安心ポイント
+   =========================== */
+.safety-section {
+  background-color: #fdf4fb;
+}
+
+.safety-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.safety-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px 20px;
+  box-shadow: 0 4px 16px rgba(180, 100, 160, 0.08);
+  border: 1.5px solid #f4d8f0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.safety-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.safety-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #804070;
+  margin-bottom: 6px;
+}
+
+.safety-desc {
+  font-size: 0.9rem;
+  color: #7a5a70;
+  line-height: 1.7;
+}
+
+/* ===========================
+   CTAセクション
+   =========================== */
+.cta-section {
+  background: linear-gradient(160deg, #fff4ec 0%, #fce4f4 100%);
+  text-align: center;
+  padding: 60px 24px;
+}
+
+.cta-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #3d3230;
+  margin-bottom: 10px;
+}
+
+.cta-sub {
+  font-size: 0.95rem;
+  color: #7a5a50;
+  margin-bottom: 32px;
+}
+
+/* ===========================
+   フッター
+   =========================== */
+.footer {
+  background-color: #3d3230;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.logo-footer {
+  color: #f4b090;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: #a08880;
+  margin-top: 8px;
+}
+
+/* ===========================
+   タブレット以上（参考）
+   =========================== */
+@media (min-width: 600px) {
+  .hero-catch {
+    font-size: 2.2rem;
+  }
+
+  .steps {
+    flex-direction: row;
+    align-items: center;
+    max-width: 640px;
+  }
+
+  .step-arrow {
+    transform: none;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .step-card {
+    flex: 1;
+  }
+
+  .safety-cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 720px;
+  }
+
+  .safety-card {
+    flex: 1 1 calc(33% - 12px);
+    min-width: 180px;
+  }
+}
